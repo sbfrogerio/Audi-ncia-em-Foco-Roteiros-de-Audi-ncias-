@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audiência em Foco — Roteiros de Audiências ⚖️</title>
+  <meta name="description" content="Copiloto jurídico para preparar e conduzir audiências no Brasil. CIP, Relatório Processual visual, Roteiro operacional, Checklists e Simulação.">
+  <style>
+    :root { --bg:#0a192f; --bg2:#112240; --t:#cfd7ff; --s:#8ea0c8; --a:#64ffda; --btn:#0a192f; --chip:#0f2547; --ok:#29df8a; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+    header{position:fixed;top:0;left:0;right:0;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;z-index:1000;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+    .logo{color:var(--a);font-weight:800}
+    nav ul{list-style:none;display:flex;gap:1.25rem}
+    nav a{color:var(--t);text-decoration:none}
+    nav a:hover{color:var(--a)}
+    .nav-toggle{display:none;color:var(--t);font-size:1.5rem;cursor:pointer}
+    section{max-width:1200px;margin:0 auto;padding:6rem 2rem}
+    .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#0a192f 0%,#112240 55%,#0a192f 100%)}
+    .hero h1{font-size:2.35rem;margin-bottom:.4rem}
+    .hero p{color:var(--s);max-width:980px}
+    .chips{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin:.75rem 0 0}
+    .chip{background:var(--chip);border:1px solid #1e3a6a;border-radius:999px;padding:.25rem .6rem;font-size:.85rem;color:#cfe3ff}
+    .btn{display:inline-block;background:var(--a);color:var(--btn);padding:.9rem 1.6rem;border-radius:8px;font-weight:700;text-decoration:none;transition:.25s}
+    .btn:hover{transform:translateY(-3px);filter:saturate(110%)}
+    .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+    .hero-ctas .btn{min-width:220px}
+    @media(max-width:640px){.hero-ctas{flex-direction:column}.hero-ctas .btn{width:100%;max-width:360px}}
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+    .card{background:var(--bg2);border-radius:10px;padding:1.2rem 1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+    h2{color:var(--a);font-size:2rem;margin-bottom:.75rem}
+    h3{margin:.25rem 0}
+    .muted{color:var(--s)}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+    .divider {height:1px;background:#0f2a52;margin:1rem 0}
+    details{background:var(--bg2);border-radius:10px;margin:1rem 0;padding:1rem 1.2rem;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+    summary{cursor:pointer;color:var(--a);font-weight:800}
+    pre{background:#0d203f;color:#e6f1ff;padding:1rem;border-radius:8px;overflow:auto}
+    table{width:100%;border-collapse:collapse;border:1px solid #1e3a6a;border-radius:8px;overflow:hidden}
+    th,td{border-bottom:1px solid #1e3a6a;padding:.6rem .7rem;text-align:left;font-size:.95rem}
+    th{color:#a6c8ff;background:#0d203f}
+    td:last-child{white-space:nowrap}
+    .status{display:inline-flex;align-items:center;gap:.4rem}
+    .status::before{content:'●';color:var(--ok);font-size:.85rem}
+    .cta{background:linear-gradient(135deg,#0b2447 0%,#19376d 50%,#0b2447 100%);text-align:center;border-top:1px solid #0f2a52}
+    .cta .btn{min-width:200px}
+    .form{max-width:960px;margin:1rem auto 0}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .form-grid .full{grid-column:1 / -1}
+    label{display:block;margin-bottom:.3rem}
+    input,textarea{width:100%;background:#0d203f;border:1px solid #1f3a68;color:#e6f1ff;border-radius:8px;padding:.7rem .85rem}
+    textarea{min-height:120px;resize:vertical}
+    .floating-whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;color:#0a192f;padding:12px 16px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:1500}
+    .floating-whatsapp:hover{transform:translateY(-2px)}
+    footer{text-align:center;background:var(--bg2);padding:1rem;color:var(--s)}
+    @media(max-width:900px){.split{grid-template-columns:1fr}}
+    @media(max-width:768px){.nav-toggle{display:block}nav ul{position:absolute;right:0;top:60px;background:var(--bg2);padding:1rem;border-radius:8px;display:none;flex-direction:column}nav ul.active{display:flex}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Audiência em Foco</div>
+    <div class="nav-toggle" onclick="document.getElementById('nav').classList.toggle('active')">☰</div>
+    <nav><ul id="nav">
+      <li><a href="#hero">Início</a></li>
+      <li><a href="#paraquem">Para quem</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#entregas">O que entrega</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#provas">Provas de uso</a></li>
+      <li><a href="#ctas">CTAs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#agendar">Agendar</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <h1>Audiência em Foco — Roteiros de Audiências ⚖️</h1>
+      <p>Seu copiloto jurídico para preparar e conduzir audiências no Brasil. Lê e organiza autos, identifica parte/rito/tipo de audiência e entrega <strong>Relatório Processual visual</strong> + <strong>Roteiro de Audiência operacional</strong>, com <strong>checklists</strong> e <strong>simulação</strong>.</p>
+      <div class="chips">
+        <span class="chip">cível/JEC</span><span class="chip">trabalhista</span><span class="chip">penal</span><span class="chip">família</span><span class="chip">consumidor</span><span class="chip">educacional</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn" id="openAssistant" href="https://chatgpt.com/g/g-68b6892b9c208191a5e5a1a4617d3ef3-audiencia-em-foco-roteiros-de-audiencias" target="_blank" rel="noopener">Começar agora</a>
+        <a class="btn" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20quero%20acesso%20ao%20Assistente%20Audi%C3%AAncia%20em%20Foco.%20Vim%20pelo%20site." target="_blank" rel="noopener">Solicitar acesso (WhatsApp)</a>
+      </div>
+      <p class="muted" style="margin-top:.6rem">Dica: use em um caso real para ver CIP, Relatório e Roteiro completos.</p>
+    </section>
+
+    <section id="paraquem" class="split">
+      <div class="card">
+        <h2>Para quem</h2>
+        <ul style="margin-left:1rem">
+          <li>Advogados(as) e estagiários(as) que precisam ganhar <strong>tempo e clareza</strong> antes da audiência.</li>
+          <li>Departamentos jurídicos que buscam <strong>padrão de qualidade</strong> na preparação de atos.</li>
+        </ul>
+        <div class="divider"></div>
+        <h3>Benefícios‑chave</h3>
+        <ul style="margin-left:1rem">
+          <li>Velocidade <em>sem perder o rigor</em>.</li>
+          <li><strong>Visual</strong> (cards, chips, timelines) para alinhamento com equipe e cliente.</li>
+          <li><strong>Operacional</strong> (perguntas por pessoa, objeções, fecho) para usar na sessão.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Como o assistente pensa</h2>
+        <p class="muted">Sem expor cadeias internas de raciocínio, comunica conclusões e razões resumidas.</p>
+        <ul style="margin-left:1rem">
+          <li>Integridade dos autos (CIP): checagem de faltas/riscos.</li>
+          <li>Coerência temporal: valida timeline e datas críticas.</li>
+          <li>Tipificação: cruza controvérsia com rito e condutas típicas.</li>
+          <li>Ética processual: sem indução de versões; marca ⚠️ para verificar atualização normativa.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="como" class="card">
+      <h2>Como funciona</h2>
+      <ol style="margin-left:1.2rem">
+        <li>Escolha a parte representada (botões) ou escreva no texto.</li>
+        <li>Anexe a cópia dos autos (PDF/TXT).</li>
+        <li>O assistente organiza: CIP, controvérsias e provas.</li>
+        <li>Você recebe: Relatório + Roteiro + Checklists + Simulação.</li>
+      </ol>
+    </section>
+
+    <section id="entregas" class="card">
+      <h2>O que entrega</h2>
+      <table>
+        <thead><tr><th>Entregável</th><th>Para quê</th><th>Formato</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>CIP — Check de Integridade</td><td>Detectar faltas/riscos</td><td>Tabela semáforo + ações</td><td><span class="status">pronto</span></td></tr>
+          <tr><td>Relatório Processual</td><td>Enxergar o caso</td><td>Cards, chips, timeline, riscos</td><td><span class="status">pronto</span></td></tr>
+          <tr><td>Roteiro de Audiência</td><td>Conduzir a sessão</td><td>Abertura, perguntas, objeções, fecho</td><td><span class="status">pronto</span></td></tr>
+          <tr><td>Checklists Essenciais</td><td>Não esquecer nada</td><td>Logística, provas, acordo</td><td><span class="status">pronto</span></td></tr>
+          <tr><td>Simulação de Audiência</td><td>Treinar respostas</td><td>Perguntas adversas + feedback</td><td><span class="status">pronto</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="diferenciais" class="card">
+      <h2>Por que escolher</h2>
+      <ul style="margin-left:1rem">
+        <li><strong>Foco em audiência:</strong> conteúdo aplicável ao ato (não genérico).</li>
+        <li><strong>Estrutura padronizada:</strong> evita improviso; você sabe o que perguntar, quando objetar e como fechar.</li>
+        <li><strong>Linguagem visual:</strong> fácil de compartilhar com equipe/cliente.</li>
+        <li><strong>Ética processual:</strong> sem indução; se houver dúvida, marca ⚠️ “Verificar atualização”.</li>
+        <li><strong>Sem juridiquês desnecessário:</strong> simples, direto e estratégico.</li>
+      </ul>
+    </section>
+
+    <section id="provas" class="card">
+      <h2>Provas de uso</h2>
+      <div class="chips" style="justify-content:flex-start">
+        <span class="chip">clareza de tese</span><span class="chip">perguntas objetivas</span><span class="chip">gestão do tempo</span><span class="chip">checklists acionáveis</span>
+      </div>
+      <div class="divider"></div>
+      <div class="grid-3">
+        <div class="card" style="padding:.9rem">
+          <h3 style="color:var(--a)">Trabalhista</h3>
+          <p class="muted">Jornada/intervalos → roteiro por pessoa + objeções clássicas.</p>
+        </div>
+        <div class="card" style="padding:.9rem">
+          <h3 style="color:var(--a)">Cível/JEC</h3>
+          <p class="muted">Causalidade e quantum → timeline + matriz de risco.</p>
+        </div>
+        <div class="card" style="padding:.9rem">
+          <h3 style="color:var(--a)">Família</h3>
+          <p class="muted">Melhor interesse → trilha de mediação/concilição.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ctas" class="card">
+      <h2>CTAs prontos</h2>
+      <details open>
+        <summary>CTA 1 — Começar agora (CIP + Relatório)</summary>
+        <pre>Quero CIP + Relatório. Parte: [autor/réu]; Ramo/Rito/Tipo: [ex.: Cível/JEC/UNA]; Data: [dd/mm]; Objetivo: [ex.: acordo] | Limites: [faixa]. Autos: [colar].</pre>
+        <button class="btn" onclick="copyPrev(this)">Copiar</button>
+        <a class="btn" style="margin-left:.5rem" id="cta1" href="https://chatgpt.com/g/g-68b6892b9c208191a5e5a1a4617d3ef3-audiencia-em-foco-roteiros-de-audiencias" target="_blank" rel="noopener">Abrir no Assistente</a>
+      </details>
+      <details>
+        <summary>CTA 2 — Ir direto ao operacional (Roteiro + Checklists + Simulação)</summary>
+        <pre>Gerar Roteiro de Audiência pronto para uso + Checklists + Simulação (perguntas adversas). Dados do caso: [colar].</pre>
+        <button class="btn" onclick="copyPrev(this)">Copiar</button>
+        <a class="btn" style="margin-left:.5rem" id="cta2" href="https://chatgpt.com/g/g-68b6892b9c208191a5e5a1a4617d3ef3-audiencia-em-foco-roteiros-de-audiencias" target="_blank" rel="noopener">Abrir no Assistente</a>
+      </details>
+    </section>
+
+    <section id="faq" class="card">
+      <h2>FAQ essencial</h2>
+      <details><summary>É aconselhamento jurídico?</summary><p class="muted">Não. É educacional e focado em preparação técnica para audiência.</p></details>
+      <details><summary>Cita artigos e precedentes?</summary><p class="muted">Sim, quando houver segurança. Se houver incerteza, indica ⚠️ “Verificar atualização”.</p></details>
+      <details><summary>Serve para qual rito?</summary><p class="muted">Adaptável a Cível/JEC, Trabalhista, Penal, Família e Consumidor.</p></details>
+    </section>
+
+    <section id="agendar" class="cta">
+      <h2>Quer acesso, dúvidas ou feedback?</h2>
+      <p>Posso liberar acesso, orientar o primeiro uso ou ajustar o assistente ao seu fluxo.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem">
+        <a class="btn" href="https://wa.me/5582987673811?text=Quero%20acesso%20e%20orienta%C3%A7%C3%A3o%20do%20Assistente%20Audi%C3%AAncia%20em%20Foco." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn" href="#contato">Prefiro e‑mail</a>
+      </div>
+
+      <div class="form card form">
+        <div class="form-grid">
+          <div><label for="nome">Nome*</label><input id="nome" type="text" placeholder="Seu nome completo" required></div>
+          <div><label for="email">E‑mail</label><input id="email" type="email" placeholder="voce@exemplo.com"></div>
+          <div><label for="tel">Telefone</label><input id="tel" type="tel" placeholder="(DD) 90000-0000"></div>
+          <div class="full"><label for="obj">Objetivo*</label><textarea id="obj" placeholder="Descreva brevemente (ex.: preparo de audiência, teste com caso real)" required></textarea></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.75rem">
+          <button class="btn" type="button" onclick="sendEmail()">Enviar por E‑mail</button>
+          <button class="btn" type="button" onclick="sendWhatsApp()">Enviar pelo WhatsApp</button>
+        </div>
+        <small class="muted" style="display:block;margin-top:.5rem">*Campos obrigatórios. Abriremos seu e‑mail/WhatsApp já com a mensagem preenchida.</small>
+      </div>
+      <small class="muted" style="display:block;margin-top:.75rem">Atendo por videochamada. Maceió/AL e demais praças — horário comercial (America/Maceio).</small>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <p class="muted">Diga seu ramo/rito/tipo de audiência, que eu te encaminho a melhor forma de usar o assistente.</p>
+      <div class="card" style="display:flex;gap:1rem;flex-direction:column">
+        <span>E‑mail: <a href="mailto:rogeriobezerra19249@gmail.com">rogeriobezerra19249@gmail.com</a></span>
+        <span>WhatsApp: <a href="https://wa.me/5582987673811" target="_blank" rel="noopener">(+55) 82 98767‑3811</a> | <a href="https://wa.me/5582981162313" target="_blank" rel="noopener">(+55) 82 98116‑2313</a></span>
+        <span>Instagram: <a href="https://instagram.com/rogeriosbf" target="_blank" rel="noopener">@rogeriosbf</a></span>
+        <span>Site: <a href="https://sbfrogerio.github.io/Rogerio-Bezerra/" target="_blank" rel="noopener">sbfrogerio.github.io/Rogerio-Bezerra</a></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 Rogério Bezerra. Todos os direitos reservados. | Audiência em Foco</footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5582987673811?text=Ol%C3%A1%2C%20vi%20o%20site%20do%20Assistente%20Audi%C3%AAncia%20em%20Foco%20e%20quero%20falar." target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    function copyPrev(btn){let n=btn.previousElementSibling;while(n&&n.tagName!=='PRE'){n=n.previousElementSibling}if(!n){alert('Bloco não encontrado.');return}navigator.clipboard.writeText(n.innerText).then(()=>{btn.innerText='Copiado!';setTimeout(()=>btn.innerText='Copiar',1300)})}
+    function getForm(){return{nome:(document.getElementById('nome')||{}).value?.trim()||'',email:(document.getElementById('email')||{}).value?.trim()||'',tel:(document.getElementById('tel')||{}).value?.trim()||'',obj:(document.getElementById('obj')||{}).value?.trim()||''}}
+    function ensure(){const{nome,obj}=getForm();if(!nome||!obj){alert('Por favor, preencha Nome e Objetivo.');return false}return true}
+    function sendEmail(){if(!ensure())return;const{nome,email,tel,obj}=getForm();const subject='Assistente — Audiência em Foco (acesso/primeiro uso)';const body=`Nome: ${nome}\nE-mail: ${email}\nTelefone: ${tel}\nObjetivo: ${obj}\nFonte: Site`;location.href=`mailto:rogeriobezerra19249@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
+    function sendWhatsApp(){if(!ensure())return;const{nome,email,tel,obj}=getForm();const msg=`Olá, sou ${nome}. Quero acesso/primeiro uso do Assistente Audiência em Foco.\nE-mail: ${email}\nTelefone: ${tel}\nObjetivo: ${obj}\n(Enviado pelo site)`;open('https://wa.me/5582987673811?text='+encodeURIComponent(msg),'_blank')}
+  </script>
+</body>
+</html>
